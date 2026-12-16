@@ -25,7 +25,7 @@ Deux LXC sur le Proxmox avec les caractéristiques suivantes :
 Vous allez avoir un numéro d'attribué qui vous permettra de vous connecter à la VM.
 Depuis son PC en ssh :
 ```bash
-ssh docker@192.168.100.2xx
+ssh docker@192.168.10.2xx
 ```
 Installation du paquet sudo
 Paramétrage de la carte réseau LAN, modification du fichier /etc/network/interfaces :
