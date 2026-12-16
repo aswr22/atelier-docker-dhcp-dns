@@ -1,0 +1,32 @@
+services:
+  dns:
+    image: ubuntu/bind9:9.20-26.04
+    container_name: dns
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Paris
+    volumes:
+      - ./dns/named.conf:/etc/bind/named.conf:ro
+      - ./dns/zones:/etc/bind/zones:ro
+      - bind-cache:/var/cache/bind
+      - bind-lib:/var/lib/bind
+
+  dhcp-server:
+    #image: openeuler/dhcp:latest
+    image: docker.io/networkboot/dhcpd:latest
+    container_name: dhcp
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./dhcp:/data
+    command: ens19
+
+volumes:
+  bind-cache:
+  bind-lib:
